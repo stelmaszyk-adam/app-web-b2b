@@ -15,42 +15,42 @@ Set up a typed API client for Web B2B using `orval` to generate TanStack Query h
 
 ### 1. Install dependencies
 
-- [ ] Install `orval` (dev dependency)
-- [ ] Install `@tanstack/react-query` (runtime dependency)
-- [ ] Install `axios` (runtime dependency)
-- [ ] Install `@tanstack/react-query-devtools` (dev dependency)
+- [x] Install `orval` (dev dependency)
+- [x] Install `@tanstack/react-query` (runtime dependency)
+- [x] Install `axios` (runtime dependency)
+- [x] Install `@tanstack/react-query-devtools` (dev dependency)
 
 ### 2. Orval configuration
 
-- [ ] Create `orval.config.ts` at project root:
+- [x] Create `orval.config.ts` at project root:
   - Input: backend `docs/openapi.json` (file path or URL)
   - Output: `src/api/generated/`
   - Client: `axios`
   - Mode: `tags` (one file per OpenAPI tag)
   - Override: TanStack Query hooks enabled
-- [ ] Configure codegen script in `package.json`: `"api:generate": "orval"`
-- [ ] First codegen run: generate hooks from backend `docs/openapi.json`
+- [x] Configure codegen script in `package.json`: `"api:generate": "orval"`
+- [x] First codegen run: generate hooks from backend `docs/openapi.json`
 
 ### 3. Axios client setup
 
-- [ ] Create `src/api/client.ts` — configured Axios instance:
+- [x] Create `src/api/client.ts` — configured Axios instance:
   - Base URL from `NEXT_PUBLIC_API_URL`
   - Request interceptor: attach JWT `Authorization: Bearer <token>` header from session storage / cookie
   - Response interceptor: on 401, attempt silent token refresh; on refresh failure, redirect to `/login`
-- [ ] Ensure the Axios instance is exported and referenced in the orval config as the custom client
+- [x] Ensure the Axios instance is exported and referenced in the orval config as the custom client
 
 ### 4. TanStack Query setup
 
-- [ ] Create `src/store/query-client.ts` — singleton `QueryClient` with sensible defaults:
+- [x] Create `src/store/query-client.ts` — singleton `QueryClient` with sensible defaults:
   - `staleTime: 60_000` (1 min) — dashboard data doesn't need to be real-time
   - `retry: 1`
-- [ ] Wrap root layout (`src/app/layout.tsx`) with `<QueryClientProvider client={queryClient}>`
-- [ ] Add `<ReactQueryDevtools />` gated by `process.env.NODE_ENV === 'development'`
+- [x] Wrap root layout (`src/app/layout.tsx`) with `<QueryClientProvider client={queryClient}>`
+- [x] Add `<ReactQueryDevtools />` gated by `process.env.NODE_ENV === 'development'`
 
 ### 5. Generated output hygiene
 
-- [ ] Add `src/api/generated/` to `.gitignore` (regenerated on demand, not committed)
-- [ ] Document in `README.md`: run `pnpm api:generate` after pulling backend spec changes
+- [x] Add `src/api/generated/` to `.gitignore` (regenerated on demand, not committed)
+- [x] Document in `README.md`: run `pnpm api:generate` after pulling backend spec changes
 
 ## Acceptance Criteria
 

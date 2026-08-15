@@ -15,52 +15,52 @@ Initialize the Next.js Web B2B project with all foundational tooling, configurat
 
 ### 1. Initialize Next.js project
 
-- [ ] Create Next.js project with App Router and TypeScript strict mode (`create-next-app --typescript`)
-- [ ] Configure `tsconfig.json` with `strict: true`
-- [ ] Set up `pnpm` as package manager
-- [ ] Pin all dependency versions (no `^` or `~` prefixes)
-- [ ] Add `next.config.ts` (minimal config)
-- [ ] Set dev server port to `3002` (B2C: 3001, B2B: 3002, Admin: 3003)
+- [x] Create Next.js project with App Router and TypeScript strict mode (`create-next-app --typescript`)
+- [x] Configure `tsconfig.json` with `strict: true`
+- [x] Set up `pnpm` as package manager
+- [x] Pin all dependency versions (no `^` or `~` prefixes)
+- [x] Add `next.config.ts` (minimal config)
+- [x] Set dev server port to `3002` (B2C: 3001, B2B: 3002, Admin: 3003)
 
 ### 2. Styling and component library
 
-- [ ] Install and configure Tailwind CSS
-- [ ] Install and configure shadcn/ui (using the Tailwind config as base)
-- [ ] Apply "Radiant Curator" design tokens (violet-tinted palette, Inter font) from `documentation/designs/DESIGN.md`
+- [x] Install and configure Tailwind CSS
+- [x] Install and configure shadcn/ui (using the Tailwind config as base)
+- [x] Apply "Radiant Curator" design tokens (violet-tinted palette, Inter font) from `documentation/designs/DESIGN.md`
   - Primary: `#4900cc` / `#6134e3`
   - Secondary: `#8935b6` / `#8631b3`
   - Tertiary: `#880643` / `#a8275a`
   - Surface: `#fcf8ff`
-- [ ] Configure Tailwind for dark mode (`class` strategy — toggled via `<html class="dark">`)
+- [x] Configure Tailwind for dark mode (`class` strategy — toggled via `<html class="dark">`)
 
 ### 3. Dev tooling
 
-- [ ] Configure ESLint (Next.js recommended config)
-- [ ] Configure Prettier
-- [ ] Set up Husky + lint-staged (ESLint + Prettier on staged files)
-- [ ] Add `.env.example` as environment template:
+- [x] Configure ESLint (Next.js recommended config)
+- [x] Configure Prettier
+- [x] Set up Husky + lint-staged (ESLint + Prettier on staged files)
+- [x] Add `.env.example` as environment template:
   - `NEXT_PUBLIC_API_URL`
   - `NEXT_PUBLIC_API_MOCKING=false`
-- [ ] Add `.gitignore` (node_modules, .next, .env.local, coverage, src/api/generated)
+- [x] Add `.gitignore` (node_modules, .next, .env.local, coverage, src/api/generated)
 
 ### 4. Folder structure
 
-- [ ] Create `src/app/` — App Router pages and layouts
-- [ ] Create `src/components/` — shared UI components
-- [ ] Create `src/components/ui/` — shadcn/ui primitives
-- [ ] Create `src/lib/` — utilities and helpers
-- [ ] Create `src/api/` — API client and generated types
-- [ ] Create `src/hooks/` — shared custom hooks
-- [ ] Create `src/store/` — TanStack Query client setup
+- [x] Create `src/app/` — App Router pages and layouts
+- [x] Create `src/components/` — shared UI components
+- [x] Create `src/components/ui/` — shadcn/ui primitives
+- [x] Create `src/lib/` — utilities and helpers
+- [x] Create `src/api/` — API client and generated types
+- [x] Create `src/hooks/` — shared custom hooks
+- [x] Create `src/store/` — TanStack Query client setup
 
 ### 5. Scripts in `package.json`
 
-- [ ] `pnpm dev` — start dev server (http://localhost:3002)
-- [ ] `pnpm build` — production build
-- [ ] `pnpm lint` — ESLint
-- [ ] `pnpm type-check` — `tsc --noEmit`
-- [ ] `pnpm api:generate` — regenerate typed API client from OpenAPI spec via orval
-- [ ] Note: `pnpm dev:mock` script will be added in task 0-02 (Mock Environment)
+- [x] `pnpm dev` — start dev server (http://localhost:3002)
+- [x] `pnpm build` — production build
+- [x] `pnpm lint` — ESLint
+- [x] `pnpm type-check` — `tsc --noEmit`
+- [x] `pnpm api:generate` — regenerate typed API client from OpenAPI spec via orval
+- [x] Note: `pnpm dev:mock` script will be added in task 0-02 (Mock Environment)
 
 ## Acceptance Criteria
 
