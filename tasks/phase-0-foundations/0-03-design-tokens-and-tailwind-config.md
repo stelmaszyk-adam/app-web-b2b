@@ -18,6 +18,7 @@ Translate the "Radiant Curator" design system specification into a fully configu
 Apply the full semantic color token map to `tailwind.config.ts` under `theme.extend.colors`:
 
 **Light mode (CSS variables, defined in `globals.css`):**
+
 - `--primary: #4900cc`, `--primary-container: ...`, `--on-primary: ...`
 - `--secondary: #8935b6`, `--secondary-container: ...`, `--on-secondary: ...`
 - `--tertiary: #880643`, `--tertiary-container: ...`, `--on-tertiary: ...`
@@ -28,18 +29,19 @@ Apply the full semantic color token map to `tailwind.config.ts` under `theme.ext
 - `--outline: ...`, `--outline-variant: ...`
 
 **Dark mode (`:root.dark` or `[data-theme="dark"]` overrides):**
+
 - `--primary: #6134e3` and full dark palette equivalents per `DESIGN.md §9.3`
 
-- [ ] Define all light mode CSS custom properties in `src/app/globals.css`
-- [ ] Define all dark mode overrides under `.dark` selector
-- [ ] Map Tailwind color tokens to CSS variables: `primary: 'hsl(var(--primary))'` pattern
+- [x] Define all light mode CSS custom properties in `src/app/globals.css`
+- [x] Define all dark mode overrides under `.dark` selector
+- [x] Map Tailwind color tokens to CSS variables: `primary: 'hsl(var(--primary))'` pattern
 - [ ] Verify no raw `#000000` or `#FFFFFF` usage — only `on-surface` and `surface` tokens
 
 ### 2. Typography scale
 
 Per `DESIGN.md §3` and `§9.7`:
 
-- [ ] Add Inter font via `next/font/google` in root layout
+- [x] Add Inter font via `next/font/google` in root layout
 - [ ] Define Tailwind `fontSize` scale:
   - `display-lg`: `3.5rem / -0.02em`
   - `display-md`: `2.75rem / -0.02em`
@@ -83,7 +85,7 @@ Per `DESIGN.md §9.5`:
 
 Per `DESIGN.md §4` and `§9.8` — tinted ambient shadows only (no standard grey shadows):
 
-- [ ] Define custom `boxShadow` tokens using `primary` color at low opacity:
+- [x] Define custom `boxShadow` tokens using `primary` color at low opacity:
   - `elevation-sm`: subtle lift for cards
   - `elevation-md`: panels and dropdowns
   - `elevation-lg`: modals and dialogs
@@ -94,22 +96,22 @@ Per `DESIGN.md §4` and `§9.8` — tinted ambient shadows only (no standard gre
 
 Per `DESIGN.md §7.7`:
 
-- [ ] Extend `transitionDuration`:
+- [x] Extend `transitionDuration`:
   - `duration-fast`: `120ms`
   - `duration-normal`: `220ms`
   - `duration-slow`: `400ms`
-- [ ] Extend `transitionTimingFunction`:
+- [x] Extend `transitionTimingFunction`:
   - `easing-standard`: `cubic-bezier(0.2, 0, 0, 1)`
   - `easing-decelerate`: `cubic-bezier(0, 0, 0.2, 1)`
   - `easing-accelerate`: `cubic-bezier(0.4, 0, 1, 1)`
   - `easing-pop`: `cubic-bezier(0.34, 1.56, 0.64, 1)`
-- [ ] Add `@media (prefers-reduced-motion: reduce)` global rule disabling transforms and non-opacity transitions
+- [x] Add `@media (prefers-reduced-motion: reduce)` global rule disabling transforms and non-opacity transitions
 
 ### 7. Glassmorphism utility
 
 Per `DESIGN.md §2` (Glass & Gradient Rule):
 
-- [ ] Add custom Tailwind plugin or `@layer utilities` class `.glass`:
+- [x] Add custom Tailwind plugin or `@layer utilities` class `.glass`:
   - `background: color-mix(in srgb, var(--surface-container-lowest) 70%, transparent)`
   - `backdrop-filter: blur(20px)`
   - `-webkit-backdrop-filter: blur(20px)`

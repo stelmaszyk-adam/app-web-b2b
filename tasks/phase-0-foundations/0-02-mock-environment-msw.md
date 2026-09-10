@@ -15,17 +15,17 @@ Set up Mock Service Worker (MSW) to intercept API requests in the browser during
 
 ### 1. Install MSW
 
-- [ ] Install `msw` (dev dependency)
-- [ ] Run `npx msw init public/` to generate `public/mockServiceWorker.js`
-- [ ] Add `public/mockServiceWorker.js` to `.gitignore` (auto-generated)
+- [x] Install `msw` (dev dependency)
+- [x] Run `npx msw init public/` to generate `public/mockServiceWorker.js`
+- [x] Add `public/mockServiceWorker.js` to `.gitignore` (auto-generated)
 
 ### 2. MSW browser setup
 
 - [ ] Create `src/mocks/browser.ts` — MSW browser service worker setup:
   ```ts
-  import { setupWorker } from 'msw/browser'
-  import { handlers } from './handlers'
-  export const worker = setupWorker(...handlers)
+  import { setupWorker } from "msw/browser";
+  import { handlers } from "./handlers";
+  export const worker = setupWorker(...handlers);
   ```
 - [ ] Create `src/mocks/handlers/index.ts` — barrel export of all handler modules
 - [ ] Create initial handler stubs for core B2B endpoints:
@@ -39,9 +39,9 @@ Set up Mock Service Worker (MSW) to intercept API requests in the browser during
 
 - [ ] Create `src/mocks/server.ts` — MSW Node server setup for Jest/Vitest:
   ```ts
-  import { setupServer } from 'msw/node'
-  import { handlers } from './handlers'
-  export const server = setupServer(...handlers)
+  import { setupServer } from "msw/node";
+  import { handlers } from "./handlers";
+  export const server = setupServer(...handlers);
   ```
 
 ### 4. Environment toggle
@@ -49,15 +49,15 @@ Set up Mock Service Worker (MSW) to intercept API requests in the browser during
 - [ ] Read `NEXT_PUBLIC_API_MOCKING` env variable in `src/app/layout.tsx` (or a dedicated `src/lib/msw-init.ts`):
   - If `true` (and browser environment): dynamically import and start the MSW worker
   - Import must be dynamic to prevent MSW from being bundled in production
-- [ ] Add `.env.mock` file with `NEXT_PUBLIC_API_MOCKING=true`
-- [ ] Add `pnpm dev:mock` script to `package.json`:
+- [x] Add `.env.mock` file with `NEXT_PUBLIC_API_MOCKING=true`
+- [x] Add `pnpm dev:mock` script to `package.json`:
   ```
   "dev:mock": "NEXT_PUBLIC_API_MOCKING=true next dev -p 3002"
   ```
 
 ### 5. Mock data fixtures
 
-- [ ] Create `src/mocks/fixtures/` directory with realistic Polish-language data:
+- [x] Create `src/mocks/fixtures/` directory with realistic Polish-language data:
   - `venues.ts` — 2-3 sample venues (bar, club, gallery) with Polish names and addresses
   - `events.ts` — 5-10 sample events across categories (music, nightlife, arts_culture)
   - `user.ts` — organizer account fixture
