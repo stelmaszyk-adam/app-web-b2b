@@ -2,7 +2,7 @@ import { http, HttpResponse } from "msw";
 import { venues } from "../fixtures/venues";
 import { events } from "../fixtures/events";
 
-const base = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
+const base = `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000"}/api/v1`;
 
 export const venueHandlers = [
   http.get(`${base}/venues`, ({ request }) => {

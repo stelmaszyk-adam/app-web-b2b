@@ -1,7 +1,7 @@
 import { http, HttpResponse } from "msw";
 import { authTokens, organizerUser } from "../fixtures/user";
 
-const base = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
+const base = `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000"}/api/v1`;
 
 export const authHandlers = [
   http.post(`${base}/auth/register`, async ({ request }) => {
