@@ -21,14 +21,14 @@ Set up Mock Service Worker (MSW) to intercept API requests in the browser during
 
 ### 2. MSW browser setup
 
-- [ ] Create `src/mocks/browser.ts` — MSW browser service worker setup:
+- [x] Create `src/mocks/browser.ts` — MSW browser service worker setup:
   ```ts
   import { setupWorker } from "msw/browser";
   import { handlers } from "./handlers";
   export const worker = setupWorker(...handlers);
   ```
-- [ ] Create `src/mocks/handlers/index.ts` — barrel export of all handler modules
-- [ ] Create initial handler stubs for core B2B endpoints:
+- [x] Create `src/mocks/handlers/index.ts` — barrel export of all handler modules
+- [x] Create initial handler stubs for core B2B endpoints:
   - `src/mocks/handlers/auth.ts` — login, register, refresh, logout
   - `src/mocks/handlers/venues.ts` — list venues, get venue, update venue
   - `src/mocks/handlers/events.ts` — list events, get event, create event, update event, delete event
@@ -37,7 +37,7 @@ Set up Mock Service Worker (MSW) to intercept API requests in the browser during
 
 ### 3. MSW server setup (for tests)
 
-- [ ] Create `src/mocks/server.ts` — MSW Node server setup for Jest/Vitest:
+- [x] Create `src/mocks/server.ts` — MSW Node server setup for Jest/Vitest:
   ```ts
   import { setupServer } from "msw/node";
   import { handlers } from "./handlers";
@@ -46,7 +46,7 @@ Set up Mock Service Worker (MSW) to intercept API requests in the browser during
 
 ### 4. Environment toggle
 
-- [ ] Read `NEXT_PUBLIC_API_MOCKING` env variable in `src/app/layout.tsx` (or a dedicated `src/lib/msw-init.ts`):
+- [x] Read `NEXT_PUBLIC_API_MOCKING` env variable in `src/app/layout.tsx` (or a dedicated `src/lib/msw-init.ts`):
   - If `true` (and browser environment): dynamically import and start the MSW worker
   - Import must be dynamic to prevent MSW from being bundled in production
 - [x] Add `.env.mock` file with `NEXT_PUBLIC_API_MOCKING=true`

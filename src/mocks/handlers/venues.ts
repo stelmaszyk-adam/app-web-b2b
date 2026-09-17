@@ -1,10 +1,11 @@
 import { http, HttpResponse } from "msw";
 import { venues } from "../fixtures/venues";
+import { events } from "../fixtures/events";
 
 const base = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
 
 export const venueHandlers = [
-  http.get(`${base}/api/v1/venues`, ({ request }) => {
+  http.get(`${base}/venues`, ({ request }) => {
     const url = new URL(request.url);
     const cursor = url.searchParams.get("cursor");
     const limit = Number(url.searchParams.get("limit") ?? 20);
@@ -21,7 +22,7 @@ export const venueHandlers = [
     });
   }),
 
-  http.get(`${base}/api/v1/venues/:id`, ({ params }) => {
+  http.get(`${base}/venues/:id`, ({ params }) => {
     const venue = venues.find((v) => v.id === params.id);
     if (!venue) {
       return HttpResponse.json(
@@ -38,7 +39,7 @@ export const venueHandlers = [
     return HttpResponse.json({ data: venue });
   }),
 
-  http.patch(`${base}/api/v1/venues/:id`, async ({ params, request }) => {
+  http.patch(`${base}/venues/:id`, async ({ params, request }) => {
     const venue = venues.find((v) => v.id === params.id);
     if (!venue) {
       return HttpResponse.json(
@@ -54,5 +55,17 @@ export const venueHandlers = [
     }
     const body = (await request.json()) as Record<string, unknown>;
     return HttpResponse.json({ data: { ...venue, ...body, updatedAt: new Date().toISOString() } });
+  }),
+
+  http.get(`${base}/venues/:id/events`, ({ params, request }) => {
+    const url = new URL(request.url);
+    const status = url.searchParams.get("status");
+    const venueEvents = events.filter(
+      (e) => e.venueId === params.id && (!status || e.status === status)
+    );
+    return HttpResponse.json({
+      data: venueEvents,
+      meta: { nextCursor: null, hasMore: false, total: venueEvents.length },
+    });
   }),
 ];

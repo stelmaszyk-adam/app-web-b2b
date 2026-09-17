@@ -4,7 +4,7 @@
 > `[ ]`/`[x]` checkboxes inside each task file. Regenerate this file with
 > `python3 scripts/task-utils.py sync web-b2b` (run from the workspace root).
 
-**Next:** `tasks/phase-0-foundations/0-02-mock-environment-msw.md`
+**Next:** `tasks/phase-0-foundations/0-03-design-tokens-and-tailwind-config.md`
 
 ---
 
@@ -31,7 +31,7 @@ run `pnpm lint && pnpm type-check` (backend/mobile: also `pnpm test`), then run
 ### Phase 0 — Foundations
 
 - [x] `tasks/phase-0-foundations/0-01-api-client-setup.md`
-- [ ] `tasks/phase-0-foundations/0-02-mock-environment-msw.md` _(5 open)_
+- [x] `tasks/phase-0-foundations/0-02-mock-environment-msw.md`
 - [ ] `tasks/phase-0-foundations/0-03-design-tokens-and-tailwind-config.md` _(4 open)_
 - [ ] `tasks/phase-0-foundations/0-04-core-shadcn-components.md` _(29 open)_
 - [ ] `tasks/phase-0-foundations/0-05-b2b-specific-components.md` _(42 open)_
